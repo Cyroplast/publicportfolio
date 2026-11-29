@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rithvik Medikurthi — Academic &amp; Research Portfolio</title>
+  <meta name="description" content="Academic and research portfolio of Rithvik Medikurthi — High school researcher in computational oncology and diagnostic meta-analyses." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Editorial Headings & Body), JetBrains Mono (Technical Metadata & Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #090A0F;
+      --bg-surface: #11131C;
+      --bg-surface-hover: #171A26;
+      --bg-elevated: #0D0F17;
+      --border-subtle: #1E2233;
+      --border-glow: rgba(56, 189, 248, 0.38);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-cyan: #38BDF8;
+      --accent-emerald: #34D399;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --container-max: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background-color: rgba(56, 189, 248, 0.25);
+      color: #F8FAFC;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       2. TECHNICAL DOT-MATRIX BACKGROUND & RADIAL GLOW
+       ========================================================================== */
+    .hero-backdrop {
+      position: relative;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.06) 0%, transparent 42%),
+        radial-gradient(#1E2233 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      background-position: 0 0, 0 0, -12px -12px;
+    }
+
+    .hero-backdrop::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 65%, var(--bg-obsidian) 100%);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & CONTAINERS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+
+    section {
+      padding: 4.25rem 0;
+      border-bottom: 1px solid rgba(30, 34, 51, 0.75);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       4. STICKY GLASSMORPHISM NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 10, 15, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .brand-slash {
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 820px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background: var(--accent-cyan);
+      border-radius: 999px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-nav-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-nav-github:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-surface-hover);
+    }
+
+    .btn-nav-linkedin {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--bg-obsidian);
+      background: var(--accent-cyan);
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-sm);
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-nav-linkedin:hover {
+      background: #7DD3FC;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 820px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 1rem 1.25rem 1.25rem;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION & 4-CARD METRICS STRIP
+       ========================================================================== */
+    .hero {
+      padding: 4.5rem 0 4.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(2.4rem, 5.5vw, 3.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #F8FAFC 35%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-meta-line {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+    }
+
+    .hero-meta-sep {
+      color: var(--text-muted);
+    }
+
+    .hero-bio {
+      font-size: clamp(1rem, 1.7vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 720px;
+      line-height: 1.7;
+      margin-bottom: 2.15rem;
+    }
+
+    .hero-bio strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* 4-Card Key Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-bottom: 2.15rem;
+    }
+
+    @media (min-width: 580px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-card {
+      background: rgba(17, 19, 28, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.2rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-value.emerald {
+      color: var(--accent-emerald);
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Hero CTAs */
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--accent-cyan);
+      color: var(--bg-obsidian);
+      padding: 0.75rem 1.3rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #7DD3FC;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 500;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.75rem 1.3rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-surface-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       6. SECTION HEADERS & CARDS
+       ========================================================================== */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 660px;
+    }
+
+    .research-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.26rem 0.65rem;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-emerald {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .badge-cyan {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge-neutral {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .card-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-family: var(--font-sans);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.38;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-venue {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-emerald);
+      margin-bottom: 0.9rem;
+    }
+
+    .card-body {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       7. COLLAPSIBLE "TOOLS USED" DROPDOWN
+       ========================================================================== */
+    .tools-dropdown-wrap {
+      margin-top: 1.15rem;
+    }
+
+    .tools-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tools-toggle-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .tools-toggle-btn svg {
+      transition: transform 0.22s ease;
+    }
+
+    .tools-toggle-btn[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .tools-panel {
+      display: none;
+      margin-top: 0.85rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .tools-panel.open {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+    }
+
+    .tool-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tool-chip:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       8. ACADEMIC PROFILE & COMMUNITY SERVICE CARDS
+       ========================================================================== */
+    .ap-exam-box {
+      margin-top: 1.15rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .ap-exam-title {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ap-exam-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .ap-score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       9. MINIMALIST FOOTER & TOAST
+       ========================================================================== */
+    .footer {
+      padding: 2.75rem 0 3.25rem;
+      background: #06070B;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-cyan);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 100;
+      background: #11131C;
+      border: 1px solid var(--accent-cyan);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHISM NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Rithvik Medikurthi Home">
+        <span class="brand-tag">RM</span>
+        <span class="brand-slash">//</span>
+        <span>Rithvik Medikurthi</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#research" class="nav-link active">Research</a>
+        <a href="#academics" class="nav-link">Academics</a>
+        <a href="#service" class="nav-link">Service</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-nav-github" aria-label="GitHub Profile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/rithvikmedikurthi" target="_blank" rel="noopener noreferrer" class="btn-nav-linkedin" aria-label="LinkedIn Profile">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <button type="button" id="mobile-toggle" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="#research">01 // Research</a>
+      <a href="#academics">02 // Academics</a>
+      <a href="#service">03 // Service</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO & 4-CARD METRICS STRIP
+         ====================================================================== -->
+    <section class="hero hero-backdrop">
+      <div class="container hero-content">
+        <div class="status-pill">
+          <span>ACTON-BOXBOROUGH REGIONAL HIGH SCHOOL // CLASS OF 2029</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span>Rithvik Medikurthi</span>
+        </h1>
+
+        <div class="hero-meta-line">
+          <span>Acton-Boxborough, MA</span>
+          <span class="hero-meta-sep">&bull;</span>
+          <span>Acton-Boxborough Regional High School (Class of 2029)</span>
+        </div>
+
+        <p class="hero-bio">
+          High school researcher investigating <strong>computational oncology</strong>, <strong>structure-based drug discovery</strong>, and <strong>systematic diagnostic meta-analyses</strong>. Focused on applying quantitative molecular modeling and clinical evidence synthesis to lung cancer detection and therapeutic development.
+        </p>
+
+        <!-- Top 4-Card Metrics Strip -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">1570</div>
+            <div class="metric-label">SAT Score &bull; August 2026</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-value emerald">Published Author</div>
+            <div class="metric-label">IJHSR Vol. 8, Issue 15</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-value">2</div>
+            <div class="metric-label">Oncology Studies &bull; Computational &amp; Meta-Analysis</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-value emerald">20+</div>
+            <div class="metric-label">Service Hours &bull; Ongoing (+2 hrs / weekend)</div>
+          </div>
+        </div>
+
+        <!-- Hero CTA Buttons -->
+        <div class="hero-ctas">
+          <a href="#research" class="btn-primary">
+            <span>View Research</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <a href="https://www.linkedin.com/in/rithvikmedikurthi" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <span>LinkedIn Profile</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+
+          <button type="button" id="copy-citation-btn" class="btn-secondary" title="Copy formatted citation for IJHSR publication">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy IJHSR Citation</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 1: RESEARCH & PUBLICATIONS
+         ====================================================================== -->
+    <section id="research">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">01 // SCIENTIFIC WORK</div>
+          <h2 class="section-title">Research &amp; Publications</h2>
+          <p class="section-subtitle">Computational drug-discovery pipelines and peer-reviewed clinical meta-analyses in lung oncology.</p>
+        </div>
+
+        <div class="research-list">
+          <!-- Work 1: Flagship Computational Study -->
+          <article class="card">
+            <div class="card-meta-row">
+              <div class="badge-group">
+                <span class="badge badge-cyan">Computational Biology</span>
+                <span class="badge badge-emerald">Oncology Therapeutics</span>
+                <span class="badge badge-neutral">2026</span>
+              </div>
+            </div>
+
+            <h3 class="card-title">In-Silico Structure-Based Discovery &amp; ADMET Optimization of Small-Molecule Inhibitors Targeting CXCL17 in Lung Cancer</h3>
+
+            <p class="card-body">
+              Structure-based computational drug discovery investigation targeting the mucosal chemokine CXCL17—an angiogenesis and tumorigenesis driver in lung cancer—using 3D protein modeling, binding site prediction, high-throughput virtual screening, and multi-parameter ADMET/hERG safety profiling.
+            </p>
+
+            <!-- Interactive Collapsible "Tools Used" Dropdown (Collapsed by Default) -->
+            <div class="tools-dropdown-wrap">
+              <button type="button" id="tools-toggle" class="tools-toggle-btn" aria-expanded="false" aria-controls="tools-panel">
+                <span>Tools Used (20)</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div id="tools-panel" class="tools-panel" role="region" aria-labelledby="tools-toggle">
+                <div class="tools-grid">
+                  <span class="tool-chip">UniProt</span>
+                  <span class="tool-chip">AlphaFold 3</span>
+                  <span class="tool-chip">UCSF ChimeraX</span>
+                  <span class="tool-chip">P2Rank</span>
+                  <span class="tool-chip">AutoDock Vina v1.2.7</span>
+                  <span class="tool-chip">Perl</span>
+                  <span class="tool-chip">ZINC20</span>
+                  <span class="tool-chip">NVIDIA DiffDock</span>
+                  <span class="tool-chip">ADMET AI</span>
+                  <span class="tool-chip">ADMETsar v3.0</span>
+                  <span class="tool-chip">QSAR hERG Safe</span>
+                  <span class="tool-chip">ADMET Opt 2</span>
+                  <span class="tool-chip">Discovery Studio</span>
+                  <span class="tool-chip">RAMPLOT</span>
+                  <span class="tool-chip">Human Protein Atlas</span>
+                  <span class="tool-chip">SwissADME</span>
+                  <span class="tool-chip">Moldraw</span>
+                  <span class="tool-chip">NovoPro Labs</span>
+                  <span class="tool-chip">PRODIGY-Ligand</span>
+                  <span class="tool-chip">ANOVA</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Work 2: Peer-Reviewed Publication -->
+          <article class="card">
+            <div class="card-meta-row">
+              <div class="badge-group">
+                <span class="badge badge-emerald">Published Author</span>
+                <span class="badge badge-cyan">Systematic Meta-Analysis</span>
+              </div>
+              <span class="card-date">2026</span>
+            </div>
+
+            <h3 class="card-title">Liquid Biopsy Diagnostics in Lung Cancer: A Systematic Meta-Analysis</h3>
+            <div class="card-venue">Published Author &bull; International Journal of High School Research (IJHSR), Vol. 8, Issue 15 (2026)</div>
+
+            <p class="card-body">
+              Systematic meta-analytical evaluation of non-invasive liquid biopsy biomarkers and diagnostic performance metrics for early-stage and clinical lung cancer detection.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: ACADEMIC PROFILE
+         ====================================================================== -->
+    <section id="academics">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">02 // SCHOLASTIC RECORD</div>
+          <h2 class="section-title">Academic Profile</h2>
+          <p class="section-subtitle">Secondary enrollment and Advanced Placement examination record.</p>
+        </div>
+
+        <article class="card">
+          <div class="card-meta-row">
+            <div class="badge-group">
+              <span class="badge badge-cyan">Sophomore (2026–2027)</span>
+              <span class="badge badge-neutral">Class of 2029</span>
+            </div>
+            <span class="card-date">Acton-Boxborough, MA</span>
+          </div>
+
+          <h3 class="card-title">Acton-Boxborough Regional High School</h3>
+          <div class="card-venue">Sophomore &bull; 2026–2027 Academic Year</div>
+
+          <div class="ap-exam-box">
+            <div>
+              <div class="ap-exam-title">AP Environmental Science</div>
+              <div class="ap-exam-sub">Advanced Placement Examination &bull; 1 AP Exam Taken</div>
+            </div>
+            <div class="ap-score-pill">Score: 5</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: LEADERSHIP & COMMUNITY SERVICE
+         ====================================================================== -->
+    <section id="service">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">03 // CIVIC COMMITMENT</div>
+          <h2 class="section-title">Leadership &amp; Community Service</h2>
+          <p class="section-subtitle">Ongoing local volunteer contributions across the Acton-Boxborough community.</p>
+        </div>
+
+        <article class="card">
+          <div class="card-meta-row">
+            <div class="badge-group">
+              <span class="badge badge-emerald">20+ Hours Logged &bull; +2 Hours Weekly</span>
+            </div>
+            <span class="card-date">Ongoing</span>
+          </div>
+
+          <h3 class="card-title">Weekend Community Volunteering</h3>
+          <div class="card-venue">20+ Hours Logged &bull; +2 Hours Weekly</div>
+
+          <p class="card-body">
+            Consistent weekend civic and community service commitment supporting local initiatives in the Acton-Boxborough area.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MINIMALIST FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        &copy; 2026 Rithvik Medikurthi &bull; Acton-Boxborough, MA
+      </div>
+
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/rithvikmedikurthi" target="_blank" rel="noopener noreferrer" class="footer-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT (MOBILE MENU, TOOLS DROPDOWN, CLIPBOARD, SCROLLSPY)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Toast Notification Helper
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-msg');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2800);
+      }
+
+      // 2. Mobile Navigation Drawer Toggle
+      const mobileToggle = document.getElementById('mobile-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. Collapsible "Tools Used" Dropdown Toggle
+      const toolsToggle = document.getElementById('tools-toggle');
+      const toolsPanel = document.getElementById('tools-panel');
+
+      if (toolsToggle && toolsPanel) {
+        toolsToggle.addEventListener('click', () => {
+          const isExpanded = toolsToggle.getAttribute('aria-expanded') === 'true';
+          toolsToggle.setAttribute('aria-expanded', String(!isExpanded));
+          toolsPanel.classList.toggle('open', !isExpanded);
+        });
+      }
+
+      // 4. Copy Formatted IJHSR Citation to Clipboard
+      const copyCitationBtn = document.getElementById('copy-citation-btn');
+      const citationText =
+        'Medikurthi, R. (2026). Liquid Biopsy Diagnostics in Lung Cancer: A Systematic Meta-Analysis. International Journal of High School Research (IJHSR), 8(15).';
+
+      if (copyCitationBtn) {
+        copyCitationBtn.addEventListener('click', () => {
+          const textarea = document.createElement('textarea');
+          textarea.value = citationText;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            showToast('IJHSR citation copied to clipboard');
+          } catch (err) {
+            showToast('Unable to copy citation');
+          }
+          document.body.removeChild(textarea);
+        });
+      }
+
+      // 5. Scrollspy Active Navigation Highlighting
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-links .nav-link');
+
+      function updateActiveNav() {
+        let currentId = 'research';
+        const scrollPos = window.scrollY + 160;
+
+        sections.forEach((sec) => {
+          if (scrollPos >= sec.offsetTop) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const href = link.getAttribute('href').replace('#', '');
+          link.classList.toggle('active', href === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+    })();
+  </script>
+</body>
+</html>
